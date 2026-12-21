@@ -12,9 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with:
           gradle-version: '8.9'
-      - run: unzip -o kucing.zip -d proyek
+      - run: unzip -o TypingCat.zip -d proyek
       - run: gradle -p proyek assembleDebug
+      - run: mv proyek/app/build/outputs/apk/debug/app-debug.apk TypingCat.apk
       - uses: actions/upload-artifact@v6
         with:
-          name: KucingKetik-apk
-          path: proyek/app/build/outputs/apk/debug/app-debug.apk
+          name: TypingCat-apk
+          path: TypingCat.apk
